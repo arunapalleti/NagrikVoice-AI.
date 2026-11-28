@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 
+const API_URL = "https://nagrikvoice-ai-backend.onrender.com";
+
 const SETTINGS_KEY = "nagrikvoice-settings";
 
 const defaultSettings = {
@@ -93,17 +95,14 @@ function VoiceAssistant() {
       return language;
     }
 
-    // Telugu script
     if (/[\u0C00-\u0C7F]/.test(text)) {
       return "te-IN";
     }
 
-    // Hindi / Devanagari script
     if (/[\u0900-\u097F]/.test(text)) {
       return "hi-IN";
     }
 
-    // English fallback
     return "en-IN";
   };
 
@@ -303,62 +302,64 @@ function VoiceAssistant() {
     return translations[selectedLanguage]?.[priority] || priority;
   };
 
-  // TEXT TO SPEECH USING EDGE TTS BACKEND
-const speakText = async (text, speechLanguage = language) => {
-  if (!voiceSettings.voiceResponse || !text) return;
+  // TEXT TO SPEECH USING RENDER BACKEND
+  const speakText = async (text, speechLanguage = language) => {
+    if (!voiceSettings.voiceResponse || !text) return;
 
-  try {
-    // Stop previous speech
-    window.speechSynthesis?.cancel();
+    let audioURL = null;
 
-    setSpeaking(true);
-    setMessage("Generating voice response...");
+    try {
+      window.speechSynthesis?.cancel();
 
-    const response = await fetch("http://127.0.0.1:5000/api/speech", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        text: text,
-        language: speechLanguage
-      })
-    });
+      setSpeaking(true);
+      setMessage("Generating voice response...");
 
-    if (!response.ok) {
-      throw new Error("Unable to generate voice response.");
+      const response = await fetch(`${API_URL}/api/speech`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          text: text,
+          language: speechLanguage
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to generate voice response.");
+      }
+
+      const audioBlob = await response.blob();
+      audioURL = URL.createObjectURL(audioBlob);
+
+      const audio = new Audio(audioURL);
+
+      audio.playbackRate =
+        Number(voiceSettings.speechSpeed) || 0.9;
+
+      audio.onended = () => {
+        URL.revokeObjectURL(audioURL);
+        setSpeaking(false);
+        setMessage("Voice response completed.");
+      };
+
+      audio.onerror = () => {
+        URL.revokeObjectURL(audioURL);
+        setSpeaking(false);
+        setMessage("Unable to play voice response.");
+      };
+
+      await audio.play();
+
+    } catch (error) {
+      if (audioURL) URL.revokeObjectURL(audioURL);
+
+      console.error("Edge TTS Error:", error);
+
+      setSpeaking(false);
+      setMessage("Voice response failed. Please check your backend.");
     }
-
-    // Receive generated audio
-    const audioBlob = await response.blob();
-    const audioURL = URL.createObjectURL(audioBlob);
-
-    const audio = new Audio(audioURL);
-
-    audio.playbackRate =
-      Number(voiceSettings.speechSpeed) || 0.9;
-
-    audio.onended = () => {
-      URL.revokeObjectURL(audioURL);
-      setSpeaking(false);
-      setMessage("Voice response completed.");
-    };
-
-    audio.onerror = () => {
-      URL.revokeObjectURL(audioURL);
-      setSpeaking(false);
-      setMessage("Unable to play voice response.");
-    };
-
-    await audio.play();
-
-  } catch (error) {
-    console.error("Edge TTS Error:", error);
-
-    setSpeaking(false);
-    setMessage("Voice response failed. Please check your backend.");
-  }
-};
+  };
 
   // ACKNOWLEDGEMENT IN COMPLAINT LANGUAGE
   const getAcknowledgement = (text) => {
@@ -402,7 +403,6 @@ const speakText = async (text, speechLanguage = language) => {
 
     const recognition = new SpeechRecognition();
 
-    // Selected language is used to recognize the spoken complaint.
     recognition.lang = language;
     recognition.continuous = false;
     recognition.interimResults = false;
@@ -582,7 +582,7 @@ const speakText = async (text, speechLanguage = language) => {
     setMessage("Please review your complaint details.");
   };
 
-  // SUBMIT
+  // SUBMIT COMPLAINT TO RENDER BACKEND
   const submitComplaint = async () => {
     if (!complaint.trim()) {
       setMessage("Please enter or speak your complaint.");
@@ -614,7 +614,7 @@ const speakText = async (text, speechLanguage = language) => {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/complaints",
+        `${API_URL}/api/complaints`,
         {
           method: "POST",
           body: formData
@@ -627,7 +627,6 @@ const speakText = async (text, speechLanguage = language) => {
         throw new Error(data.message || "Failed to submit complaint.");
       }
 
-      // Supports both direct and nested backend responses.
       const savedComplaint = data.data || data;
 
       const rawId =

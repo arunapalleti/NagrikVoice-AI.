@@ -8,3 +8,4 @@ dist/
 backend/*.db
 backend/uploads/
 backend/*.mp3
+VITE_API_URL=https://nagrikvoice-ai-backend.onrender.com
