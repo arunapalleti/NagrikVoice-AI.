@@ -2,8 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import VoiceAssistant from "../components/VoiceAssistant";
 import "./ComplaintTracking.css";
-
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://nagrikvoice-ai-backend.onrender.com";
 const SETTINGS_KEY = "nagrikvoice-settings";
 
 // ------------------------------------
