@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
-import "./Settings.css";
+import "./settings.css";
 
 const defaultSettings = {
   language: "te-IN",

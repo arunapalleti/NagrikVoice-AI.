@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import ComplaintTracking from "./pages/ComplaintTracking";
 import AdminDashboard from "./pages/AdminDashboard";
-import Settings from "./pages/Settings";
+import Settings from "./pages/settings";
 
 import "./App.css";
 
