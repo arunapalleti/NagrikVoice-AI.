@@ -1,0 +1,254 @@
+/* =================================
+   HOW IT WORKS SECTION
+================================= */
+
+.how-section {
+  padding: 110px 8%;
+  background: #293d2b;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative background */
+
+.how-section::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  top: -180px;
+  left: -120px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 182, 106, 0.2);
+}
+
+.how-section::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  bottom: -150px;
+  right: -100px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 182, 106, 0.2);
+}
+
+/* =================================
+   SECTION HEADING
+================================= */
+
+.how-section .section-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 70px;
+  position: relative;
+  z-index: 1;
+}
+
+.how-section .section-label {
+  display: inline-block;
+  color: #293d2b;
+  background: #d6b66a;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.how-section .section-heading h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.how-section .section-heading h2 span {
+  color: #d6b66a;
+}
+
+.how-section .section-heading p {
+  color: #d1d9ca;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* =================================
+   STEPS CONTAINER
+================================= */
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1150px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* =================================
+   STEP CARD
+================================= */
+
+.step-card {
+  background: #f8f7f0;
+  padding: 38px 30px;
+  border-radius: 25px;
+  border: 1px solid rgba(214, 182, 106, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-height: 270px;
+
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-10px);
+  border-color: #d6b66a;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================
+   STEP NUMBER
+================================= */
+
+.step-number {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+
+  color: rgba(82, 107, 63, 0.12);
+}
+
+/* =================================
+   STEP ICON
+================================= */
+
+.step-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #526b3f,
+    #829b58
+  );
+
+  margin-bottom: 27px;
+
+  transition:
+    transform 0.35s ease,
+    border-radius 0.35s ease;
+}
+
+.step-card:hover .step-icon {
+  transform: rotate(-8deg) scale(1.1);
+  border-radius: 17px;
+}
+
+/* =================================
+   STEP CONTENT
+================================= */
+
+.step-card h3 {
+  color: #293d2b;
+  font-family: "Outfit", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.step-card p {
+  color: #687363;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1000px) {
+  .how-section {
+    padding: 85px 6%;
+  }
+
+  .steps-container {
+    gap: 20px;
+  }
+
+  .step-card {
+    padding: 30px 24px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+  .how-section {
+    padding: 70px 5%;
+  }
+
+  .how-section .section-heading {
+    margin-bottom: 45px;
+  }
+
+  .how-section .section-heading h2 {
+    font-size: 32px;
+  }
+
+  .steps-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .step-card {
+    min-height: auto;
+    padding: 30px 26px;
+  }
+
+  .step-card h3 {
+    font-size: 20px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .step-card,
+  .step-icon {
+    transition: none;
+  }
+}

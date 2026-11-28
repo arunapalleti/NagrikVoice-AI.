@@ -1,0 +1,1077 @@
+/* =====================================
+   COMPLAINT TRACKING PAGE
+===================================== */
+
+.complaint-tracking-page {
+  min-height: 100vh;
+  background: #f8f7f0;
+  color: #293d2b;
+  font-family: "DM Sans", sans-serif;
+}
+
+.complaint-tracking-page * {
+  box-sizing: border-box;
+}
+
+.complaint-tracking-page .tracking-section {
+  padding: 65px 6%;
+}
+
+.complaint-tracking-page .tracking-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.complaint-tracking-page .tracking-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.complaint-tracking-page .section-label {
+  display: inline-block;
+  color: #829b58;
+  background: #edf2e7;
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.complaint-tracking-page .tracking-heading h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: #293d2b;
+  margin: 0 0 14px;
+}
+
+.complaint-tracking-page .tracking-heading p {
+  max-width: 650px;
+  margin: auto;
+  color: #687363;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   TRACKING SEARCH CARD
+===================================== */
+
+.complaint-tracking-page .tracking-card {
+  background: white;
+  padding: 35px;
+  border-radius: 24px;
+  border: 1px solid #e8e9df;
+  box-shadow: 0 10px 35px rgba(41, 61, 43, 0.07);
+  margin-bottom: 35px;
+}
+
+.complaint-tracking-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.complaint-tracking-page .form-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #293d2b;
+}
+
+.complaint-tracking-page .form-group input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #dce2d4;
+  border-radius: 12px;
+  outline: none;
+  background: #fcfcf9;
+  color: #293d2b;
+  font-family: inherit;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.complaint-tracking-page .form-group input:focus {
+  border-color: #526b3f;
+  box-shadow: 0 0 0 4px rgba(82, 107, 63, 0.10);
+}
+
+.complaint-tracking-page .form-group input::placeholder {
+  color: #a2aa9b;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.complaint-tracking-page .tracking-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.complaint-tracking-page .tracking-buttons button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 23px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.complaint-tracking-page .track-button {
+  background: #526b3f;
+  color: white;
+}
+
+.complaint-tracking-page .track-button:hover {
+  background: #293d2b;
+  transform: translateY(-3px);
+}
+
+.complaint-tracking-page .voice-track-button {
+  background: #edf2e7;
+  color: #526b3f;
+  border: 1px solid #d9e4ce !important;
+}
+
+.complaint-tracking-page .voice-track-button:hover {
+  background: #dce8d2;
+  transform: translateY(-3px);
+}
+
+.complaint-tracking-page .stop-button {
+  background: #fff0ed;
+  color: #b7473c;
+}
+
+.complaint-tracking-page .stop-button:hover {
+  background: #b7473c;
+  color: white;
+}
+
+.complaint-tracking-page .tracking-buttons button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+.complaint-tracking-page .tracking-message {
+  margin-top: 22px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: #edf3e7;
+  color: #385332;
+  font-size: 14px;
+  line-height: 1.6;
+  border: 1px solid #d6e2ca;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   RESULT CARD
+===================================== */
+
+.complaint-tracking-page .tracking-result-card {
+  background: white;
+  padding: 35px;
+  border-radius: 24px;
+  border: 1px solid #e8e9df;
+  box-shadow: 0 10px 35px rgba(41, 61, 43, 0.07);
+  margin-bottom: 35px;
+}
+
+.complaint-tracking-page .tracking-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #edf0e8;
+  margin-bottom: 25px;
+}
+
+.complaint-tracking-page .tracking-result-heading h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 27px;
+  color: #293d2b;
+  margin: 0;
+}
+
+.complaint-tracking-page .complaint-status-badge {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: #edf3e7;
+  color: #526b3f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =====================================
+   DETAILS GRID
+===================================== */
+
+.complaint-tracking-page .tracking-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+  margin-bottom: 28px;
+}
+
+.complaint-tracking-page .tracking-detail-item {
+  padding: 20px;
+  border-radius: 15px;
+  background: #f8f7f0;
+  border: 1px solid #eeeee5;
+}
+
+.complaint-tracking-page .tracking-detail-item strong {
+  display: block;
+  color: #82915f;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.complaint-tracking-page .tracking-detail-item p {
+  color: #293d2b;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.complaint-tracking-page .tracking-complaint-description {
+  padding: 25px;
+  border-radius: 16px;
+  background: #f8f7f0;
+  margin: 25px 0;
+}
+
+.complaint-tracking-page .tracking-complaint-description h3,
+.complaint-tracking-page .tracking-photo-section h3,
+.complaint-tracking-page .tracking-progress-section h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+  color: #293d2b;
+  margin: 0 0 15px;
+}
+
+.complaint-tracking-page .tracking-complaint-description p {
+  color: #687363;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   COMPLAINT PHOTO
+===================================== */
+
+.complaint-tracking-page .tracking-photo-section {
+  margin: 30px 0;
+}
+
+.complaint-tracking-page .tracking-complaint-image {
+  display: block;
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #f8f7f0;
+  padding: 8px;
+}
+
+/* =====================================
+   PROGRESS TIMELINE
+===================================== */
+
+.complaint-tracking-page .tracking-progress-section {
+  margin-top: 35px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #f8f7f0;
+}
+
+.complaint-tracking-page .progress-timeline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.complaint-tracking-page .progress-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #a0a79a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.complaint-tracking-page .progress-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e8df;
+  color: #788170;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.complaint-tracking-page .progress-step.completed {
+  color: #526b3f;
+}
+
+.complaint-tracking-page .progress-step.completed .progress-circle {
+  background: #526b3f;
+  color: white;
+  box-shadow: 0 4px 12px rgba(82, 107, 63, 0.20);
+}
+
+.complaint-tracking-page .current-status-message {
+  color: #293d2b;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.complaint-tracking-page .tracking-progress-section > p:last-child {
+  color: #687363;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   SUGGESTED SOLUTIONS
+===================================== */
+
+.complaint-tracking-page .suggested-solutions-section {
+  margin-top: 30px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #edf3e7;
+  border: 1px solid #dce8d2;
+}
+
+.complaint-tracking-page .suggested-solutions-section h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 21px;
+  color: #293d2b;
+  margin: 0 0 12px;
+}
+
+.complaint-tracking-page .suggested-solutions-section p {
+  color: #687363;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.complaint-tracking-page .suggested-solutions-section ul {
+  padding-left: 22px;
+  margin: 18px 0 0;
+}
+
+.complaint-tracking-page .suggested-solutions-section li {
+  color: #40543a;
+  font-size: 14px;
+  line-height: 1.8;
+  padding-left: 5px;
+  margin-bottom: 10px;
+}
+
+/* =====================================
+   VOICE ASSISTANT INFO
+===================================== */
+
+.complaint-tracking-page .tracking-voice-info {
+  margin-top: 25px;
+  padding: 17px 20px;
+  border-radius: 14px;
+  background: #293d2b;
+  color: white;
+}
+
+.complaint-tracking-page .tracking-voice-info p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =====================================
+   HELP CARD
+===================================== */
+
+.complaint-tracking-page .tracking-help-card {
+  background: white;
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid #e8e9df;
+  box-shadow: 0 7px 25px rgba(41, 61, 43, 0.05);
+}
+
+.complaint-tracking-page .tracking-help-card h3 {
+  font-family: "Outfit", sans-serif;
+  color: #293d2b;
+  font-size: 22px;
+  margin: 0 0 18px;
+}
+
+.complaint-tracking-page .tracking-help-card ol {
+  padding-left: 22px;
+}
+
+.complaint-tracking-page .tracking-help-card li {
+  color: #687363;
+  font-size: 14px;
+  line-height: 2;
+  padding-left: 5px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .complaint-tracking-page .tracking-section {
+    padding: 40px 5%;
+  }
+
+  .complaint-tracking-page .tracking-heading h1 {
+    font-size: 32px;
+  }
+
+  .complaint-tracking-page .tracking-card,
+  .complaint-tracking-page .tracking-result-card {
+    padding: 23px;
+  }
+
+  .complaint-tracking-page .tracking-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complaint-tracking-page .progress-timeline {
+    flex-wrap: wrap;
+    row-gap: 25px;
+  }
+
+  .complaint-tracking-page .progress-step {
+    flex-basis: 28%;
+  }
+}
+
+@media (max-width: 480px) {
+  .complaint-tracking-page .tracking-heading h1 {
+    font-size: 28px;
+  }
+
+  .complaint-tracking-page .tracking-buttons {
+    flex-direction: column;
+  }
+
+  .complaint-tracking-page .tracking-buttons button {
+    width: 100%;
+  }
+
+  .complaint-tracking-page .tracking-result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .complaint-tracking-page .tracking-progress-section,
+  .complaint-tracking-page .suggested-solutions-section {
+    padding: 20px;
+  }
+
+  .complaint-tracking-page .progress-step {
+    flex-basis: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .complaint-tracking-page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   NAGRIKVOICE - CLEAN COMPLAINT FORM DESIGN
+   Mehendi Green + Cream Theme
+========================================= */
+
+.voice-assistant-section {
+  background: #f8f7f0;
+  padding: 65px 20px 85px;
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+}
+
+.voice-assistant-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.voice-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.voice-heading .section-label {
+  color: #829b58;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.voice-heading h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #293d2b;
+  margin: 12px 0;
+}
+
+.voice-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #687363;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* MAIN FORM CARD */
+
+.voice-assistant-card {
+  max-width: 900px;
+  width: 100%;
+  margin: auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e5e8dc;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(41, 61, 43, 0.07);
+}
+
+/* LANGUAGE BOX */
+
+.voice-assistant-card > .form-group {
+  padding: 22px;
+  margin-bottom: 20px;
+  background: #f8f9f3;
+  border: 1px solid #e5e9dc;
+  border-radius: 15px;
+}
+
+.form-group label {
+  display: block;
+  color: #293d2b;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.form-group select,
+.form-group textarea,
+.form-group input[type="file"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dce3d4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #293d2b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #829b58;
+  box-shadow: 0 0 0 3px rgba(130, 155, 88, 0.12);
+}
+
+.form-group textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.form-group textarea::placeholder {
+  color: #9aa393;
+}
+
+/* VOICE SETTINGS BOX */
+
+.voice-settings-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  margin: 20px 0;
+  background: #f1f5e9;
+  border: 1px solid #e0e8d4;
+  border-radius: 14px;
+}
+
+.voice-settings-info p {
+  margin: 0;
+  color: #52634a;
+  font-size: 14px;
+}
+
+.voice-settings-info strong {
+  color: #526b3f;
+  font-weight: 800;
+}
+
+/* VOICE BUTTONS */
+
+.voice-controls {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.voice-button {
+  background: #526b3f;
+  color: #ffffff;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.voice-button:hover {
+  background: #293d2b;
+  transform: translateY(-2px);
+}
+
+.voice-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.stop-button {
+  background: #fce8e5;
+  color: #b53c32;
+  border: 1px solid #f3d0cb;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* MESSAGE */
+
+.voice-message {
+  padding: 14px 17px;
+  margin: 20px 0;
+  background: #f1f5e9;
+  color: #526b3f;
+  border-left: 4px solid #829b58;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* FORM GRID */
+
+.voice-assistant-card form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* DESCRIPTION BOX */
+
+.voice-assistant-card form > .form-group:first-child {
+  grid-column: 1 / -1;
+}
+
+/* CATEGORY AND PRIORITY BOXES */
+
+.detected-category-card,
+.detected-priority-card {
+  background: #f8f9f3;
+  border: 1px solid #e3e8da;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 0;
+  min-width: 0;
+  transition: 0.25s ease;
+}
+
+.detected-category-card:hover,
+.detected-priority-card:hover {
+  border-color: #a7b98a;
+  box-shadow: 0 7px 20px rgba(41, 61, 43, 0.06);
+}
+
+.detected-category-heading,
+.priority-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.category-icon,
+.priority-icon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9efdf;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.category-label,
+.priority-label {
+  display: block;
+  color: #829b58;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.detected-category-heading h3,
+.priority-heading h3 {
+  font-family: "Outfit", sans-serif;
+  color: #293d2b;
+  font-size: 18px;
+  margin: 6px 0 0;
+}
+
+.priority-heading p {
+  color: #687363;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.priority-low {
+  color: #36804b !important;
+}
+
+.priority-medium {
+  color: #b17b27 !important;
+}
+
+.priority-high {
+  color: #d46b35 !important;
+}
+
+.priority-critical {
+  color: #c83d36 !important;
+}
+
+.priority-not-set {
+  color: #687363 !important;
+}
+
+.category-detected-message,
+.priority-detected-message {
+  background: #eaf3e3;
+  color: #526b3f;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* PHOTO UPLOAD BOX */
+
+.voice-assistant-card form > .form-group:nth-of-type(2) {
+  grid-column: 1 / -1;
+  padding: 22px;
+  background: #f8f9f3;
+  border: 1px solid #e5e9dc;
+  border-radius: 15px;
+}
+
+.form-group input[type="file"] {
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.photo-preview {
+  margin-top: 15px;
+}
+
+.photo-preview img {
+  max-width: 180px;
+  border: 3px solid #e5e9dc;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.remove-photo-button {
+  display: block;
+  margin-top: 10px;
+  padding: 9px 15px;
+  background: #fce8e5;
+  color: #b53c32;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* LOCATION BOX */
+
+.voice-assistant-card form > .form-group:nth-of-type(3) {
+  grid-column: 1 / -1;
+  padding: 22px;
+  background: #f8f9f3;
+  border: 1px solid #e5e9dc;
+  border-radius: 15px;
+}
+
+.location-button {
+  background: #eaf0e2;
+  color: #526b3f;
+  border: 1px solid #d6e1c8;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.location-button:hover {
+  background: #dce8cf;
+}
+
+.location-details {
+  background: #edf5e8;
+  border: 1px solid #d6e7ca;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  color: #526b3f;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* REVIEW BUTTON */
+
+.submit-complaint-button {
+  grid-column: 1 / -1;
+  width: 100%;
+  background: #526b3f;
+  color: #ffffff;
+  border: none;
+  padding: 16px;
+  border-radius: 11px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.submit-complaint-button:hover {
+  background: #293d2b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(41, 61, 43, 0.15);
+}
+
+.submit-complaint-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* REVIEW CARD */
+
+.complaint-review-card {
+  background: #f8f9f3;
+  border: 1px solid #dce5d3;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.complaint-review-card h2 {
+  color: #293d2b;
+  font-family: "Outfit", sans-serif;
+}
+
+.complaint-review-card > p {
+  color: #687363;
+}
+
+.review-item {
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #e7ebdf;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.review-item strong {
+  color: #526b3f;
+}
+
+.review-item p {
+  color: #526052;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.review-item img {
+  display: block;
+  margin-top: 10px;
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+}
+
+.review-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.review-buttons button {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.review-buttons button:first-child {
+  background: #e9eddf;
+  color: #526b3f;
+}
+
+.review-buttons button:last-child {
+  background: #526b3f;
+  color: #ffffff;
+}
+
+.review-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* SUCCESS CARD */
+
+.complaint-success-card {
+  max-width: 900px;
+  margin: 25px auto 0;
+  background: #edf5e8;
+  border: 1px solid #d1e4c5;
+  border-radius: 16px;
+  padding: 25px;
+  color: #526b3f;
+  overflow-wrap: anywhere;
+}
+
+.complaint-success-card h2 {
+  color: #293d2b;
+  font-family: "Outfit", sans-serif;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .voice-assistant-section {
+    padding: 40px 15px;
+  }
+
+  .voice-assistant-card {
+    padding: 22px;
+  }
+
+  .voice-heading h2 {
+    font-size: 30px;
+  }
+
+  .voice-assistant-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .voice-assistant-card form > * {
+    grid-column: 1 / -1;
+  }
+
+  .voice-settings-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-assistant-card {
+    padding: 15px;
+  }
+
+  .voice-assistant-card > .form-group,
+  .voice-assistant-card form > .form-group {
+    padding: 16px;
+  }
+
+  .voice-heading h2 {
+    font-size: 27px;
+  }
+
+  .voice-controls {
+    flex-direction: column;
+  }
+
+  .voice-controls button {
+    width: 100%;
+  }
+
+  .review-buttons {
+    flex-direction: column;
+  }
+
+  .review-buttons button {
+    width: 100%;
+  }
+}

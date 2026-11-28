@@ -1,0 +1,573 @@
+/* =========================================
+   NAGRIKVOICE SETTINGS PAGE
+   MEHENDI GREEN THEME
+========================================= */
+
+.settings-page {
+  min-height: 100vh;
+  padding: 65px 7% 90px;
+  background: #f8f7f0;
+  color: #293d2b;
+  font-family: "DM Sans", sans-serif;
+}
+
+.settings-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.settings-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.settings-tag {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: #e8eddf;
+  color: #526b3f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.settings-heading h1 {
+  margin: 18px 0 12px;
+  color: #293d2b;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(32px, 5vw, 45px);
+  font-weight: 700;
+}
+
+.settings-heading p {
+  max-width: 580px;
+  margin: auto;
+  color: #687363;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Gold decorative line */
+
+.settings-heading::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  margin: 22px auto 0;
+  border-radius: 10px;
+  background: #d6b66a;
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.settings-message {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  padding: 15px 20px;
+  border: 1px solid #c8d9b5;
+  border-radius: 12px;
+  background: #edf5e6;
+  color: #38572f;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SETTINGS CARDS
+========================================= */
+
+.settings-card {
+  position: relative;
+  margin-bottom: 24px;
+  padding: 30px 34px;
+  overflow: hidden;
+  border: 1px solid #e9ecdf;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 5px 22px rgba(41, 61, 43, 0.055);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.settings-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: #829b58;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.settings-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 30px rgba(41, 61, 43, 0.09);
+}
+
+.settings-card:hover::before {
+  opacity: 1;
+}
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 27px;
+}
+
+.settings-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 25px;
+}
+
+.settings-icon.purple {
+  background: #edf1e5;
+}
+
+.settings-icon.blue {
+  background: #e8f1e9;
+}
+
+.settings-icon.orange {
+  background: #f8f0df;
+}
+
+.settings-icon.pink {
+  background: #f4eee3;
+}
+
+.settings-icon.green {
+  background: #e7efe1;
+}
+
+.settings-card-heading h2 {
+  margin: 0 0 6px;
+  color: #293d2b;
+  font-family: "Outfit", sans-serif;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.settings-card-heading p {
+  margin: 0;
+  color: #7b8575;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LANGUAGE SELECT
+========================================= */
+
+.settings-card > label {
+  display: block;
+  margin-bottom: 10px;
+  color: #354b35;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.settings-card select {
+  width: 100%;
+  max-width: 450px;
+  padding: 14px 16px;
+  border: 1px solid #dce3d4;
+  border-radius: 11px;
+  outline: none;
+  background: #fbfcf8;
+  color: #293d2b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.settings-card select:focus {
+  border-color: #829b58;
+  box-shadow: 0 0 0 4px rgba(130, 155, 88, 0.13);
+}
+
+/* =========================================
+   SETTINGS OPTIONS
+========================================= */
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #edf0e8;
+  border-radius: 13px;
+  background: #fafbf7;
+}
+
+.settings-option h3 {
+  margin: 0 0 6px;
+  color: #354b35;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.settings-option p {
+  margin: 0;
+  color: #7b8575;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CHECKBOX TOGGLE
+========================================= */
+
+.settings-option input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 49px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 30px;
+  background: #d7ddcf;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.settings-option input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.settings-option input[type="checkbox"]:checked {
+  background: #526b3f;
+}
+
+.settings-option input[type="checkbox"]:checked::before {
+  transform: translateX(22px);
+}
+
+/* =========================================
+   SPEECH SPEED
+========================================= */
+
+.settings-speed {
+  padding: 20px;
+  border-radius: 13px;
+  background: #f8f9f4;
+}
+
+.settings-speed label {
+  display: block;
+  margin-bottom: 18px;
+  color: #354b35;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.settings-speed input[type="range"] {
+  width: 100%;
+  accent-color: #526b3f;
+  cursor: pointer;
+}
+
+.speed-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: #829078;
+  font-size: 12px;
+}
+
+/* =========================================
+   THEME OPTIONS
+========================================= */
+
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.theme-choice {
+  min-width: 180px;
+  padding: 15px 22px;
+  border: 1px solid #dce3d4;
+  border-radius: 12px;
+  background: #fafbf7;
+  color: #43553c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-choice:hover {
+  border-color: #829b58;
+  transform: translateY(-3px);
+}
+
+.theme-choice.selected {
+  border: 2px solid #526b3f;
+  background: #edf2e7;
+  color: #354b35;
+  box-shadow: 0 4px 12px rgba(82, 107, 63, 0.1);
+}
+
+/* =========================================
+   PRIVACY & PERMISSIONS
+========================================= */
+
+.permission-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 19px;
+  margin-bottom: 11px;
+  border: 1px solid #edf0e8;
+  border-radius: 11px;
+  background: #fafbf7;
+}
+
+.permission-item span:first-child {
+  color: #354b35;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.permission-item span:last-child {
+  color: #829078;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* =========================================
+   INFORMATION NOTE
+========================================= */
+
+.settings-note {
+  margin: 15px 0 0;
+  padding: 13px 16px;
+  border-left: 3px solid #d6b66a;
+  border-radius: 5px;
+  background: #f5f7ef;
+  color: #697662;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESET BUTTON
+========================================= */
+
+.settings-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.reset-settings {
+  padding: 15px 30px;
+  border: 1px solid #526b3f;
+  border-radius: 30px;
+  background: #526b3f;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.reset-settings:hover {
+  transform: translateY(-3px);
+  background: #293d2b;
+  box-shadow: 0 7px 18px rgba(41, 61, 43, 0.18);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .settings-page {
+  background: #18251b;
+}
+
+html[data-theme="dark"] .settings-heading h1,
+html[data-theme="dark"] .settings-card-heading h2,
+html[data-theme="dark"] .settings-option h3,
+html[data-theme="dark"] .settings-card > label,
+html[data-theme="dark"] .settings-speed label,
+html[data-theme="dark"] .permission-item span:first-child {
+  color: #edf2e7;
+}
+
+html[data-theme="dark"] .settings-heading p,
+html[data-theme="dark"] .settings-card-heading p,
+html[data-theme="dark"] .settings-option p {
+  color: #b1bba9;
+}
+
+html[data-theme="dark"] .settings-card {
+  background: #26372a;
+  border-color: #3b4d3c;
+}
+
+html[data-theme="dark"] .settings-option,
+html[data-theme="dark"] .settings-speed,
+html[data-theme="dark"] .permission-item,
+html[data-theme="dark"] .settings-card select,
+html[data-theme="dark"] .theme-choice {
+  background: #304331;
+  border-color: #465a45;
+  color: #edf2e7;
+}
+
+html[data-theme="dark"] .theme-choice.selected {
+  background: #41583b;
+  border-color: #a5bc80;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .settings-note {
+  background: #304331;
+  color: #c3ceb9;
+}
+
+html[data-theme="dark"] .speed-labels,
+html[data-theme="dark"] .permission-item span:last-child {
+  color: #b1bba9;
+}
+
+html[data-theme="dark"] .settings-tag {
+  background: #354a34;
+  color: #d5e3c5;
+}
+
+html[data-theme="dark"] .settings-message {
+  background: #304b32;
+  border-color: #526b3f;
+  color: #e1f0d5;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .settings-page {
+    padding: 45px 5% 65px;
+  }
+
+  .settings-heading {
+    margin-bottom: 32px;
+  }
+
+  .settings-card {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .settings-card-heading {
+    gap: 13px;
+  }
+
+  .settings-card-heading h2 {
+    font-size: 19px;
+  }
+
+  .settings-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-page {
+    padding: 35px 16px 55px;
+  }
+
+  .settings-heading h1 {
+    font-size: 30px;
+  }
+
+  .settings-heading p {
+    font-size: 13px;
+  }
+
+  .settings-card {
+    padding: 21px 16px;
+  }
+
+  .settings-option {
+    padding: 15px 12px;
+    gap: 10px;
+  }
+
+  .settings-option h3 {
+    font-size: 14px;
+  }
+
+  .theme-options {
+    flex-direction: column;
+  }
+
+  .theme-choice {
+    width: 100%;
+  }
+
+  .permission-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .permission-item span:last-child {
+    text-align: left;
+  }
+
+  .reset-settings {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-page *,
+  .settings-page *::before,
+  .settings-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

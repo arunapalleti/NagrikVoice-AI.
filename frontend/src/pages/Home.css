@@ -1,0 +1,57 @@
+/* ================================
+   HOME PAGE
+================================ */
+
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f9fc;
+  color: #17324d;
+  overflow-x: hidden;
+}
+
+.home-main {
+  width: 100%;
+}
+
+/* Common section styling */
+
+.home-main section {
+  position: relative;
+  width: 100%;
+}
+
+/* Smooth scrolling */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section spacing */
+
+#services,
+#how-it-works,
+#voice {
+  scroll-margin-top: 95px;
+}
+
+/* Selection color */
+
+.home-page ::selection {
+  background: #b9e9e9;
+  color: #123b65;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .home-main {
+    overflow: hidden;
+  }
+
+  #services,
+  #how-it-works,
+  #voice {
+    scroll-margin-top: 80px;
+  }
+}
